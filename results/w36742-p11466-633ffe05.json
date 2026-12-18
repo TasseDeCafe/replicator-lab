@@ -1,0 +1,207 @@
+{
+  "width": 36742,
+  "height": 36672,
+  "population": 11466,
+  "generations": 586665,
+  "seed_sha256": "633ffe05871e6a4ae9fed944fff1b3924f0508905636db2bd925c04430236ff1",
+  "engine": "This is bgolly 5.1 Copyright 2005-2026 The Golly Gang.",
+  "lap_sha256": "6367d6eb8d0d73efa0ba4b42f53b3d0c3d2bfaa46674b63613eb02e240a56d5a",
+  "checkpoints": [
+    {
+      "copy": 1,
+      "generation": 586665,
+      "population": 22964,
+      "state_sha256": "5f0efcabda4e50637df0c830029825a0e1c5b310c2bf74770e25a57979d9db53"
+    },
+    {
+      "copy": 2,
+      "generation": 1173330,
+      "population": 34442,
+      "state_sha256": "ec81f8feadf5fbd76861b0437f5abc201622177fccb463392355ed29a2f2d61e"
+    },
+    {
+      "copy": 3,
+      "generation": 1759995,
+      "population": 46026,
+      "state_sha256": "4831c3cd3398cf89ca84d42db0e34c5075ef0304de787d9e2077413f5154dac8"
+    }
+  ],
+  "status": "passed",
+  "weights": [
+    0
+  ],
+  "revision": "4c1db5d55f4b8ec57899af45260f17a701f4855cd38ae2c0528d991293c9ba4c",
+  "salvos": [
+    {
+      "window": 0,
+      "begin": 0,
+      "end": 22,
+      "sites": 17,
+      "alternatives": 47,
+      "final_population": 4,
+      "state_sha256": "cd768b7f110e9ba6aa12e1a0ed2931767c05c89bb91ed720a07c98602f941126",
+      "choices_sha256": "5c763f6a4b6849739b30887299eabb99bf723f7ea5ca0ec8be81b11b0274e12c"
+    },
+    {
+      "window": 0,
+      "begin": 22,
+      "end": 256,
+      "sites": 104,
+      "alternatives": 235,
+      "final_population": 106,
+      "state_sha256": "d2e870fc2641d4ce9afe507436995d8b513719f3763d728053a20ef56b103d88",
+      "choices_sha256": "42ae151aa7c54a82445c89b92097bc3d667ba83ba972fb8371ddbc3a76846195"
+    },
+    {
+      "window": 1,
+      "begin": 0,
+      "end": 292,
+      "sites": 137,
+      "alternatives": 320,
+      "final_population": 178,
+      "state_sha256": "6dfecd107bbc1c9445eb4160512c9ff154d264ac24bf9511f88ae00dfd7efa6e",
+      "choices_sha256": "fb7f8fa15e272a2457e7c8ca9b74621d243ead1b72b14748d1419895eb61dd52"
+    }
+  ],
+  "optimistic_width": 34522,
+  "reader_exclusions": [
+    {
+      "output": 18,
+      "category": "NE white even",
+      "shift": 1
+    }
+  ],
+  "catalog": {
+    "sha256": "465eac641b979acca786696d3ba32f23ea06f0f5f5a2428ccfd6545418b44c29",
+    "radius": 12,
+    "confirmed": 368
+  },
+  "name": "w36742-p11466-633ffe05",
+  "mode": "pairs",
+  "trim": 6390,
+  "edits": [
+    {
+      "block_push": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        34,
+        24
+      ],
+      "saved_ticks": 6000,
+      "removed": 69
+    },
+    {
+      "window": [
+        212,
+        1060
+      ],
+      "saved_ticks": 20880,
+      "removed": 63,
+      "pairs": [
+        [
+          30512,
+          31104
+        ],
+        [
+          65432,
+          65968
+        ],
+        [
+          80480,
+          80888
+        ],
+        [
+          84960,
+          85568
+        ],
+        [
+          91688,
+          92176
+        ],
+        [
+          108288,
+          108776
+        ],
+        [
+          126856,
+          127376
+        ],
+        [
+          133752,
+          134272
+        ],
+        [
+          145568,
+          146240
+        ]
+      ]
+    },
+    {
+      "window": [
+        1065,
+        2016
+      ],
+      "saved_ticks": 24240,
+      "removed": 50,
+      "pairs": [
+        [
+          184312,
+          184704
+        ],
+        [
+          196992,
+          197464
+        ],
+        [
+          205488,
+          205936
+        ],
+        [
+          210456,
+          211008
+        ],
+        [
+          217856,
+          218400
+        ],
+        [
+          238416,
+          239000
+        ],
+        [
+          243312,
+          243832
+        ],
+        [
+          250208,
+          250512
+        ],
+        [
+          254640,
+          255104
+        ],
+        [
+          264944,
+          265880
+        ],
+        [
+          271528,
+          272056
+        ],
+        [
+          285288,
+          285840
+        ],
+        [
+          286136,
+          286888
+        ]
+      ]
+    }
+  ],
+  "pulses": 2231,
+  "seconds": 62.065
+}

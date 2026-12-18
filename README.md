@@ -2,11 +2,11 @@
 
 Can we shorten the diagonal that stores a replicator’s instructions in Conway’s Game of Life? This project searches for interchangeable glider collisions and rewrites their timing in [lumi’s May 8 linear propagator](https://conwaylife.com/forums/viewtopic.php?p=228460#p228460), rebuilds the loop and tests each candidate under the ordinary Life rule (B3/S23).
 
-**The shortest verified loop is [37,012 cells wide](results/w37012-p11531-0ebf084f.mc)**, down from 43,132. A new copy matches the starting pattern 168 rows lower after 590,985 generations. The [slow-salvo search](experiments/salvo/README.md) found 602 ways to substitute a glider while leaving the same intermediate construction state. The lowest-population design starts with 10,546 live cells.
+**The shortest verified loop is [36,742 cells wide](results/w36742-p11466-633ffe05.mc)**, down from 43,132. It starts with 11,466 live cells and produces a copy 168 rows lower after 586,665 generations. The [paired-glider search](experiments/pairs/README.md) found two places where two gliders do the work of three. A longer design starts with just [10,431 live cells](results/w39847-p10431-ed5a9051.mc).
 
 ## Watch a complete cycle
 
-Open the [shortest pattern](results/w37012-p11531-0ebf084f.mc) directly in Golly to explore the latest result. The guided tour below shows the earlier 39,952-cell timing experiment.
+Open the [shortest pattern](results/w36742-p11466-633ffe05.mc) directly in Golly to explore the latest result. The guided tour below shows the earlier 39,952-cell timing experiment.
 
 1. Download or clone this repository and open [Golly](https://golly.sourceforge.io/). The replays were tested with Golly 5.1 on macOS.
 2. In Golly, choose **File → Run Script** and select [FullCycle.lua](replay/FullCycle.lua). It embeds the starting pattern and uses Golly's Lua interpreter. Python is only needed for the optimizer.
@@ -30,24 +30,28 @@ open "build/Watch Full Cycle.app"
 | [Fixed outputs, shortest](results/w39952-p12211-1e5de2d3.mc) | 39,952 × 39,882 | 12,211 | 638,025 | [3 copies](results/w39952-p12211-1e5de2d3.json) |
 | [Fixed outputs, intermediate](results/w39982-p12191-155e1312.mc) | 39,982 × 39,912 | 12,191 | 638,505 | [3 copies](results/w39982-p12191-155e1312.json) |
 | [Fixed outputs, fewest cells](results/w41362-p11731-a1a80891.mc) | 41,362 × 41,292 | 11,731 | 660,585 | [3 copies](results/w41362-p11731-a1a80891.json) |
-| [Equivalent arrivals, shortest](results/w37012-p11531-0ebf084f.mc) | **37,012 × 36,942** | 11,531 | **590,985** | [3 copies](results/w37012-p11531-0ebf084f.json) |
+| [Equivalent arrivals, shortest](results/w37012-p11531-0ebf084f.mc) | 37,012 × 36,942 | 11,531 | 590,985 | [3 copies](results/w37012-p11531-0ebf084f.json) |
 | [Equivalent arrivals, intermediate](results/w37027-p11520-3b4b39ec.mc) | 37,027 × 36,957 | 11,520 | 591,225 | [3 copies](results/w37027-p11520-3b4b39ec.json) |
-| [Equivalent arrivals, fewest cells](results/w39952-p10546-2a552f25.mc) | 39,952 × 39,882 | **10,546** | 638,025 | [3 copies](results/w39952-p10546-2a552f25.json) |
+| [Equivalent arrivals, fewest cells](results/w39952-p10546-2a552f25.mc) | 39,952 × 39,882 | 10,546 | 638,025 | [3 copies](results/w39952-p10546-2a552f25.json) |
+| [Paired arrivals, shortest](results/w36742-p11466-633ffe05.mc) | **36,742 × 36,672** | 11,466 | **586,665** | [3 copies](results/w36742-p11466-633ffe05.json) |
+| [Paired arrivals, weight 60](results/w36757-p11455-0736dd24.mc) | 36,757 × 36,687 | 11,455 | 586,905 | [3 copies](results/w36757-p11455-0736dd24.json) |
+| [Paired arrivals, weight 150](results/w39817-p10438-639d7fc4.mc) | 39,817 × 39,747 | 10,438 | 635,865 | [3 copies](results/w39817-p10438-639d7fc4.json) |
+| [Paired arrivals, fewest cells](results/w39847-p10431-ed5a9051.mc) | 39,847 × 39,777 | **10,431** | 636,345 | [3 copies](results/w39847-p10431-ed5a9051.json) |
 
-All six optimized variants passed full cell-by-cell checks across three successive copies. These finite tests establish neither a global minimum nor perpetual replication. No claim of priority is made. Counts refer to the saved phase. The parent is 729 generations ahead of the child, so their live-cell counts can differ.
+All ten optimized variants passed full cell-by-cell checks across three successive copies. These finite tests establish neither a global minimum nor perpetual replication. No claim of priority is made. Counts refer to the saved phase. The parent is 729 generations ahead of the child, so their live-cell counts can differ.
 
 To explore a pattern manually, open its `.mc` file in Golly and zoom into the upper right near (−6400, 6781). **Return** runs or pauses, **+** and **−** change speed and **F** fits the entire pattern. The bundled `Scripts/Lua/goto.lua` script can jump to an exact generation.
 
 ## Reproduce the shortest result
 
-The [slow-salvo solver](salvo.py) tests 50 possible arrivals at each of 548 construction steps, schedules those with identical results, then checks the reader at operating speed. Each candidate must pass the independent three-copy verifier. Use Python 3.10+ and Golly 5.1 with `bgolly` on PATH. From the repository root, run
+The [slow-salvo solver](salvo.py) tests 50 possible arrivals at each of 548 construction steps. With the [paired catalog](experiments/pairs/r12.json), it also replays 368 pairs that take different paths to the same construction state. It schedules compatible alternatives and checks the reader at operating speed. Each candidate must pass the independent three-copy verifier. Use Python 3.10+ and Golly 5.1 with `bgolly` on PATH. From the repository root, run
 
 ```sh
-python3 salvo.py plan
-python3 salvo.py search --weights 0
+python3 salvo.py plan --pairs experiments/pairs/r12.json --weights 0 60 150 250
+python3 salvo.py search --pairs experiments/pairs/r12.json --weights 0
 ```
 
-Omit `--weights 0` to verify all three trade-offs. The solver writes successful patterns and reports to `build/salvo`, leaving the checked-in references intact. The [experiment report](experiments/salvo/README.md) explains why the locally promising 36,997-cell candidate failed.
+Use `--weights 0 60 150 250` on the search command to verify all four trade-offs. The solver writes successful patterns and reports to `build/salvo`, leaving the checked-in references intact. Omit `--pairs` for the [single-arrival search](experiments/salvo/README.md). Only [regenerating the pair catalog](experiments/pairs/README.md) requires a C++17 compiler.
 
 ## Run a research campaign
 
@@ -101,7 +105,7 @@ The search groups identical schedules and names the output files by width, popul
 
 ## Where a larger improvement could come from
 
-Even perfect scheduling of the locally equivalent arrivals has a conditional lower bound of 34,732 cells. The [shortcut check](experiments/salvo/shortcuts.py) found no one-glider replacement for multiple consecutive steps in the tested lanes. The next experiment is to replace three gliders with two, allowing the intermediate state to change. Check every winner in the complete machine.
+The optimistic bound with the current paired catalog is 34,522 cells wide. Even with three gun intervals per output, a width of 30,000 would allow only 470 outputs. The shortest verified pattern still needs 546. Try replacing four or more operations with three arrivals, especially where a local construction recurs. Check every winner in the complete machine.
 
 If that stalls, try an alternate construction arm and include its own construction, copying and cleanup costs. Compare width and starting population separately. An improvement on a component only counts once the whole replicator works.
 

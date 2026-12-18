@@ -102,57 +102,89 @@ def decode(times, book, begin, end):
 class Path:
     delta: int  # difference from original number of gun intervals consumed
     pulses: list[int]
+    pairs: tuple[tuple[int, int], ...] = ()  # selected spans, inclusive original stamps
 
     def score(self, weight):
         return PERIOD * self.delta + weight * len(self.pulses), len(self.pulses)
 
 
-def optimize(times, book, window, weight, arrivals=None):
+def _advance(frontier, stamp, original, outputs, book, weight):
+    """Emit one output, retaining the best path to each next available tick."""
+    recipes = [(r, shift) for kind, shift in outputs for r in book[kind]]
+    options = {}
+    for ready, path in frontier.items():
+        for new, shift in recipes:
+            target = (stamp + new.phase - original.phase
+                      + 4 * (original.offset - new.offset - shift))
+            # The next phase-7 pulse can consume two gun gliders.
+            # Each extra such pulse takes 96 ticks and buys 240 ticks.
+            swim = ready + (7 - ready) % 8
+            count = 0 if target >= ready else max(1, (swim + MIN_GAP - target + 143) // 144)
+            change = new.consumed - original.consumed
+            nxt = target + sum(new.gaps) + new.wait - PERIOD * change
+            delta = path.delta + 2 * count + change
+            size = len(path.pulses) + count + 1 + len(new.gaps)
+            if nxt in options and (delta * PERIOD + weight * size, size) >= options[nxt].score(weight):
+                continue
+            emitted = [swim + path.delta * PERIOD + 96 * k for k in range(count)]
+            absolute = target + (path.delta + 2 * count) * PERIOD
+            emitted.extend(accumulate(new.gaps, initial=absolute))
+            options[nxt] = Path(delta, path.pulses + emitted, path.pairs)
+    return options
+
+
+def _prune(options, weight):
+    # Discard paths dominated in both readiness and weighted cost.
+    frontier = {}
+    best = (float("inf"), float("inf"))
+    for nxt, option in sorted(options.items()):
+        if option.score(weight) < best:
+            frontier[nxt] = option
+            best = option.score(weight)
+    return frontier
+
+
+def _remove(frontier, intervals):
+    """Bypass original gun intervals without emitting any pulses."""
+    return {ready + intervals * PERIOD: Path(path.delta - intervals, path.pulses, path.pairs)
+            for ready, path in frontier.items()}
+
+
+def optimize(times, book, window, weight, arrivals=None, pairs=None):
     """Dynamic programming over the next available tick in the gun's frame.
 
-    By default preserve each output's lane and parity. An optional map from
-    original pulse time to (category, lane shift) pairs allows a caller to
-    supply locally equivalent arrivals. Each lane shifts the target by 4 ticks.
-    The local model cannot certify that all subsequent collisions are safe.
-    The complete Life simulation is authoritative.
+    An arrival is a (category, lane shift) pair. Each lane shifts the target
+    by 4 ticks. A two-glider alternative must remain coupled until both
+    arrivals have fired and the original construction state is restored.
+    The complete Life simulation remains authoritative.
     """
     begin, end = window
-    # Account for the preceding instruction's minimum separation.
+    ops = decode(times, book, begin, end)
+    indices = {stamp: i for i, (stamp, _) in enumerate(ops)}
     frontier = {times[begin - 1] + MIN_GAP: Path(0, [])}
-    for stamp, original in decode(times, book, begin, end):
+    pending = defaultdict(dict)
+    for i, (stamp, original) in enumerate(ops):
         if original.kind == "swim":
-            # Remove the old wait adjustment. Reinsert only when necessary.
-            frontier = {ready + 2 * PERIOD: Path(path.delta - 2, path.pulses)
-                        for ready, path in frontier.items()}
+            frontier = _remove(frontier, original.consumed)
             continue
+        for finish, first, second in (pairs or {}).get(stamp, ()):
+            j = indices[finish]
+            require(j > i and ops[j][1].kind != "swim", "Invalid pair span")
+            mid = _advance(frontier, stamp, original, [first], book, weight)
+            skipped = sum(r.consumed for _, r in ops[i+1:j])
+            mid = _remove(mid, skipped)
+            complete = _advance(mid, finish, ops[j][1], [second], book, weight)
+            for ready, path in complete.items():
+                if ready not in pending[j] or path.score(weight) < pending[j][ready].score(weight):
+                    path.pairs += ((stamp, finish),)
+                    pending[j][ready] = path
+
         outputs = (arrivals or {}).get(stamp, [(original.kind, 0)])
-        recipes = [(r, shift) for kind, shift in outputs for r in book[kind]]
-        options = {}
-        for ready, path in frontier.items():
-            for new, shift in recipes:
-                target = (stamp + new.phase - original.phase
-                          + 4 * (original.offset - new.offset - shift))
-                # The next phase-7 pulse can consume two gun gliders.
-                # Each extra such pulse takes 96 ticks and buys 240 ticks.
-                swim = ready + (7 - ready) % 8
-                count = 0 if target >= ready else max(1, (swim + MIN_GAP - target + 143) // 144)
-                change = new.consumed - original.consumed
-                nxt = target + sum(new.gaps) + new.wait - PERIOD * change
-                delta = path.delta + 2 * count + change
-                size = len(path.pulses) + count + 1 + len(new.gaps)
-                if nxt in options and (delta * PERIOD + weight * size, size) >= options[nxt].score(weight):
-                    continue
-                emitted = [swim + path.delta * PERIOD + 96 * k for k in range(count)]
-                absolute = target + (path.delta + 2 * count) * PERIOD
-                emitted.extend(accumulate(new.gaps, initial=absolute))
-                options[nxt] = Path(delta, path.pulses + emitted)
-        # Discard paths dominated in both readiness and weighted cost.
-        frontier = {}
-        best = (float("inf"), float("inf"))
-        for nxt, option in sorted(options.items()):
-            if option.score(weight) < best:
-                frontier[nxt] = option
-                best = option.score(weight)
+        options = _advance(frontier, stamp, original, outputs, book, weight)
+        for ready, path in pending.pop(i, {}).items():
+            if ready not in options or path.score(weight) < options[ready].score(weight):
+                options[ready] = path
+        frontier = _prune(options, weight)
     valid = [path for ready, path in frontier.items() if ready <= times[end]]
     require(valid, f"No feasible schedule for window {window}")
     return min(valid, key=lambda path: path.score(weight))
@@ -173,7 +205,7 @@ class Plan:
         return 2 * self.lap + DELAY
 
 
-def compile_loop(times, weight, windows=WINDOWS, *, arrivals=None):
+def compile_loop(times, weight, windows=WINDOWS, *, arrivals=None, pairs=None):
     old = PUSHES[44] * 7
     require(list(accumulate(old, initial=0)) == times[:len(old)+1], "Unknown block move")
     pushes = best_push(7 * 44)
@@ -186,11 +218,13 @@ def compile_loop(times, weight, windows=WINDOWS, *, arrivals=None):
     book = library()
     for begin, end in windows:
         require(begin >= cursor, "Overlapping compiler windows")
-        path = optimize(times, book, (begin, end), weight, arrivals)
+        path = optimize(times, book, (begin, end), weight, arrivals, pairs)
         pulses.extend(t - saved for t in times[cursor:begin] + path.pulses)
         saved -= path.delta * PERIOD
         edits.append(dict(window=(begin, end), saved_ticks=-path.delta * PERIOD,
                           removed=end-begin-len(path.pulses)))
+        if path.pairs:
+            edits[-1]["pairs"] = path.pairs
         cursor = end
     pulses.extend(t - saved for t in times[cursor:])
     require(saved >= 0 and saved % 8 == 0, "Infeasible loop duration")

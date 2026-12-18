@@ -86,7 +86,7 @@ def reactions(engine, state, lane, kind):
     return results
 
 
-def discover(engine, windows):
+def discover(engine, windows, *, trace=None):
     arrivals = {}
     evidence = []
     for number, begin, end, entry in SECTIONS:
@@ -95,7 +95,10 @@ def discover(engine, windows):
         origin = ops[0].frame + entry
         state = TARGET
         changes = {}
+        steps = []
         for index, op in enumerate(ops, begin):
+            if trace is not None:
+                steps.append((state, op, origin - op.frame))
             trials = reactions(engine, state, origin - op.frame, op.kind)
             state = trials[0, 0]
             require(state and tick(tick(state)) == state, f"Unsettled reference at {op.stamp}")
@@ -103,6 +106,8 @@ def discover(engine, windows):
             if len(matches) > 1:
                 changes[index] = matches
                 arrivals[op.stamp] = [(category(op.kind, d, p), d) for d, p in matches]
+        if trace is not None:
+            trace.append((steps, state))
         evidence.append(dict(window=number, begin=begin, end=end, sites=len(changes),
                              alternatives=sum(len(v)-1 for v in changes.values()),
                              final_population=len(state), state_sha256=digest(state),
@@ -134,51 +139,78 @@ def near_state(engine, context, pulses, op, original):
     return {pt for pt in state if pt[0] > 0}
 
 
-def schedule(loop, book, windows, context, arrivals, weight):
+def schedule(loop, book, windows, context, arrivals, weight, *, pairs=None):
     """Back off a locally clean substitution if the reader fails in context."""
     window = WINDOWS[1]
     original = windows[1]
     options = dict(arrivals)
+    routes = dict(pairs or {})
     exclusions = []
     for attempt in range(4):
-        path = optimize(loop.times, book, window, weight, options)
+        path = optimize(loop.times, book, window, weight, options, routes)
         following = loop.times[window[1]] + PERIOD*path.delta
         actual = outputs(path.pulses + [following], book, (0, len(path.pulses)))
-        require(len(actual) == len(original), "Output count changed")
+        # Inside a pair the intermediate state intentionally differs. Compare
+        # only at realignment points and account for any omitted outputs.
+        retained = [op for op in original
+                    if not any(a < op.stamp < b for a, b in path.pairs)]
+        require(len(actual) == len(retained), "Unexpected output count")
+        starts = {a for a, _ in path.pairs}
+        points = [i for i, op in enumerate(retained) if op.stamp not in starts]
 
-        def matches(i):
-            old = original[i]
+        def matches(point):
+            i = points[point]
+            old = retained[i]
             expected = near_state(loop.engine, context, loop.times[window[0]:],
                                   old, old)
             observed = near_state(loop.engine, context, path.pulses, actual[i], old)
             return observed == expected
 
         if matches(-1):
-            return compile_loop(loop.times, weight, arrivals=options), exclusions
+            return compile_loop(loop.times, weight, arrivals=options, pairs=routes), exclusions
         # Bisect for a mismatching prefix after a matching one. Earlier
         # differences may reconverge, so this is a heuristic, not a proof.
-        lo, hi = 0, len(actual)-1
+        lo, hi = 0, len(points)-1
         while lo < hi:
             mid = (lo + hi) // 2
             if matches(mid):
                 lo = mid + 1
             else:
                 hi = mid
-        old, new = original[lo], actual[lo]
+        pos = points[lo]
+        old, new = retained[pos], actual[pos]
+        index = original.index(old)
         choice = (new.kind, old.frame-new.frame)
+        if pos and retained[pos-1].stamp in starts:
+            prev = retained[pos-1]
+            first = (actual[pos-1].kind, prev.frame-actual[pos-1].frame)
+            route = (old.stamp, first, choice)
+            require(route in routes[prev.stamp], "Unrecognized pair in reader")
+            routes[prev.stamp] = [r for r in routes[prev.stamp] if r != route]
+            exclusions.append(dict(output=index, pair=route))
+            continue
         require(choice != (old.kind, 0) and choice in options.get(old.stamp, []),
-                f"Unresolved reader mismatch at output {lo}")
+                f"Unresolved reader mismatch at output {index}")
         options[old.stamp] = [v for v in options[old.stamp] if v != choice]
-        exclusions.append(dict(output=lo, category=new.kind, shift=choice[1]))
+        exclusions.append(dict(output=index, category=new.kind, shift=choice[1]))
     raise ValueError("Reader repair budget exhausted")
 
 
-def optimistic_width(loop, book, windows, arrivals):
-    """Keep 548 outputs, with a choice of locally equivalent categories per site."""
+def optimistic_width(loop, book, windows, arrivals, pairs=None):
+    """Cheapest non-overlapping cover of the reference steps, ignoring timing."""
     fixed = limits(loop.times, bounds(loop.original)[0], 30000, book=book)["fixed"]
     lowest = {k: min(r.consumed for r in recipes) for k, recipes in book.items()}
-    cost = sum(min(lowest[k] for k, _ in arrivals.get(op.stamp, [(op.kind, 0)]))
-               for ops in windows for op in ops)
+    cost = 0
+    for ops in windows:
+        ends = {op.stamp: i+1 for i, op in enumerate(ops)}
+        best = [0] + [float("inf")] * len(ops)
+        for i, op in enumerate(ops):
+            choices = arrivals.get(op.stamp, [(op.kind, 0)])
+            best[i+1] = min(best[i+1], best[i] + min(lowest[k] for k, _ in choices))
+            for finish, first, second in (pairs or {}).get(op.stamp, ()):
+                j = ends[finish]
+                best[j] = min(best[j], best[i] + lowest[first[0]] + lowest[second[0]])
+        cost += best[-1]
     return fixed + cost * (PERIOD // 8)
 
 
@@ -209,8 +241,10 @@ def check(directory, engine, plan, seed, metadata):
         require(result["status"] == "verified" and result["seed_sha256"] == identifier
                 and len(result["checkpoints"]) == DEPTH and result["generations"] == plan.cycle,
                 f"Independent verification failed: {result}")
-        result.update(metadata, name=name, status="passed", mode="salvo", trim=plan.trim,
-                      edits=plan.changes, pulses=len(plan.times), seconds=round(time.monotonic()-start, 3))
+        mode = "pairs" if "catalog" in metadata else "salvo"
+        result.update(metadata, name=name, status="passed", mode=mode, trim=plan.trim,
+                      edits=plan.changes, pulses=len(plan.times),
+                      seconds=round(time.monotonic()-start, 3))
         path.replace(directory / path.name)
         write_atomic(directory / (name + ".json"), json.dumps(result, indent=2) + "\n")
         print(f"Verified {name} through {DEPTH} copies", flush=True)
@@ -221,6 +255,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("plan", "search"))
     parser.add_argument("--weights", nargs="+", type=int, default=[0, 60, 150])
+    parser.add_argument("--pairs", type=Path, help="replay and schedule a two-glider catalog")
     parser.add_argument("--output", type=Path, default=Path("build/salvo"))
     args = parser.parse_args()
     if any(w < 0 for w in args.weights):
@@ -229,14 +264,25 @@ def main():
     loop = Loop.load(engine)
     book = library()
     windows = [outputs(loop.times, book, w) for w in WINDOWS]
-    arrivals, evidence = discover(engine, windows)
-    floor = optimistic_width(loop, book, windows, arrivals)
+    trace = [] if args.pairs else None
+    arrivals, evidence = discover(engine, windows, trace=trace)
+    pairs = {}
+    extra = {}
+    sources = [revision(engine), hashlib.sha256(Path(__file__).read_bytes()).hexdigest()]
+    if args.pairs:
+        from experiments.pairs import catalog as paired
+        catalog = json.loads(args.pairs.read_text())
+        pairs = paired.confirm(engine, trace, catalog)
+        extra["catalog"] = dict(sha256=fingerprint(catalog), radius=catalog["radius"],
+                                confirmed=sum(map(len, pairs.values())))
+        sources.extend([hashlib.sha256(Path(paired.__file__).read_bytes()).hexdigest(), extra])
+    floor = optimistic_width(loop, book, windows, arrivals, pairs)
     print(f"Optimistic width ignoring timing conflicts: {floor}", flush=True)
     context = near_context(loop)
-    version = fingerprint([revision(engine), hashlib.sha256(Path(__file__).read_bytes()).hexdigest()])
+    version = fingerprint(sources)
     candidates = {}
     for weight in dict.fromkeys(args.weights):
-        plan, exclusions = schedule(loop, book, windows, context, arrivals, weight)
+        plan, exclusions = schedule(loop, book, windows, context, arrivals, weight, pairs=pairs)
         key = tuple(plan.times)
         if key in candidates:
             candidates[key][2]["weights"].append(weight)
@@ -245,7 +291,7 @@ def main():
         print(f"Weight {weight}: {bounds(seed)}, {len(seed)} cells, {plan.cycle} ticks, "
               f"reader exclusions {exclusions}", flush=True)
         metadata = dict(weights=[weight], revision=version, salvos=evidence,
-                        optimistic_width=floor, reader_exclusions=exclusions)
+                        optimistic_width=floor, reader_exclusions=exclusions, **extra)
         candidates[key] = (plan, seed, metadata)
     if args.action == "search":
         passed = [check(args.output, engine, *item) for item in candidates.values()]
