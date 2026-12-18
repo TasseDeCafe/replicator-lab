@@ -1,0 +1,31 @@
+{
+  "review": "Trial 896 in the opening campaign reached the correct block with a seven-cell still life. The same still life survives every even final delay tested with the preceding delay at zero. It can already form after pulse 54, before the deleted glider.",
+  "would_change": "A replacement that reaches the exact isolated target with no extra cells would justify a context check and three-copy replay.",
+  "next": "Retime the two gaps on either side of pulse 54 or 55 while keeping the shortened tail.",
+  "experiment": {
+    "ideas": [
+      {
+        "idea": "Change consecutive gaps around arrivals 54 and 55 of trial 896.",
+        "savings": "15 cells of width and five starting cells",
+        "uncertainty": "High. Early changes may lose the block.",
+        "cost": "Under 4,000 isolated runs"
+      },
+      {
+        "idea": "Allow one-interval no-output operations from the bundled library in the scheduler.",
+        "savings": "15 cells for each two-interval swim that can be replaced without downstream cost",
+        "uncertainty": "The extra phase may be unusable in the required timing gaps.",
+        "cost": "Two dynamic programs plus independent verification"
+      }
+    ],
+    "hypothesis": "The earlier collision can prevent debris while retaining the shortened push.",
+    "assumption": "Change the prefix responsible for the still life. Leave pulse 57 deleted, the adjusted final push34 gaps and push24 intact.",
+    "prediction": "One pair of gap changes within 24 ticks of the original will leave exactly the target block.",
+    "test": "Shift consecutive gaps at 53,54 or 54,55 by all legal pairs in [-24,24]^2 except the unchanged or repeated timings. Carry the net shift through the opening, retain the 120-tick suffix advance and require the complete filter sequence.",
+    "sources": [
+      "experiments/opening/README.md",
+      "experiments/opening/02.json",
+      "compiler.py PUSHES[34]"
+    ],
+    "sql": "WITH adjustments AS (\n SELECT j.n AS pivot, a.n AS x, b.n AS y\n FROM numbers j JOIN opening p ON p.i=j.n-1 JOIN opening q ON q.i=j.n\n CROSS JOIN numbers a CROSS JOIN numbers b\n WHERE j.n IN (54,55) AND a.n BETWEEN -24 AND 24 AND b.n BETWEEN -24 AND 24\n AND p.gap+a.n>=90 AND q.gap+b.n>=90 AND (a.n<>0 OR b.n<>0)\n AND NOT (j.n=55 AND b.n=0)\n), timed AS (\n SELECT pivot,x,y,i,t + CASE WHEN i>=pivot THEN x ELSE 0 END\n + CASE WHEN i>pivot THEN y ELSE 0 END\n - CASE WHEN i=58 THEN 119 WHEN i>58 THEN 120 ELSE 0 END AS pulse\n FROM adjustments CROSS JOIN opening WHERE i<>57 ORDER BY pivot,x,y,i\n)\nSELECT 'pivot '||pivot||' gaps '||x||','||y,0,120,group_concat(pulse)\nFROM timed GROUP BY pivot,x,y ORDER BY pivot,x,y"
+  }
+}

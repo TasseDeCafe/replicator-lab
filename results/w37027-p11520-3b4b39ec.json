@@ -1,0 +1,110 @@
+{
+  "width": 37027,
+  "height": 36957,
+  "population": 11520,
+  "generations": 591225,
+  "seed_sha256": "3b4b39ec1d7d27bf4272a4a05fa8d7157792b6616e9e09b9cd8edd30b498ed24",
+  "engine": "This is bgolly 5.1 Copyright 2005-2026 The Golly Gang.",
+  "lap_sha256": "efa9c6339153bcf140c5af0957683f5a74eeeb15c8e79422d1c0b1e28ba50ba7",
+  "checkpoints": [
+    {
+      "copy": 1,
+      "generation": 591225,
+      "population": 23041,
+      "state_sha256": "e88469a5f0c2331e2e836f3e4782f727b9373ebf8b8ea3c45b202e19b02e9041"
+    },
+    {
+      "copy": 2,
+      "generation": 1182450,
+      "population": 34574,
+      "state_sha256": "074263323f246499fd6e0523889f8a5321a5dffd6571d342602971f498d86938"
+    },
+    {
+      "copy": 3,
+      "generation": 1773675,
+      "population": 46211,
+      "state_sha256": "1f7a297dc6806135b3dcaecfce4f8ff621bf3382640f03069d09789fb3bd31b0"
+    }
+  ],
+  "status": "passed",
+  "weights": [
+    60
+  ],
+  "revision": "2787d5cd511b4212b892511069de01e78f3b8727fe8d767ee1186f4a6e61848d",
+  "salvos": [
+    {
+      "window": 0,
+      "begin": 0,
+      "end": 22,
+      "sites": 17,
+      "alternatives": 47,
+      "final_population": 4,
+      "state_sha256": "cd768b7f110e9ba6aa12e1a0ed2931767c05c89bb91ed720a07c98602f941126",
+      "choices_sha256": "5c763f6a4b6849739b30887299eabb99bf723f7ea5ca0ec8be81b11b0274e12c"
+    },
+    {
+      "window": 0,
+      "begin": 22,
+      "end": 256,
+      "sites": 104,
+      "alternatives": 235,
+      "final_population": 106,
+      "state_sha256": "d2e870fc2641d4ce9afe507436995d8b513719f3763d728053a20ef56b103d88",
+      "choices_sha256": "42ae151aa7c54a82445c89b92097bc3d667ba83ba972fb8371ddbc3a76846195"
+    },
+    {
+      "window": 1,
+      "begin": 0,
+      "end": 292,
+      "sites": 137,
+      "alternatives": 320,
+      "final_population": 178,
+      "state_sha256": "6dfecd107bbc1c9445eb4160512c9ff154d264ac24bf9511f88ae00dfd7efa6e",
+      "choices_sha256": "fb7f8fa15e272a2457e7c8ca9b74621d243ead1b72b14748d1419895eb61dd52"
+    }
+  ],
+  "optimistic_width": 34732,
+  "reader_exclusions": [
+    {
+      "output": 18,
+      "category": "NE white even",
+      "shift": 1
+    }
+  ],
+  "name": "w37027-p11520-3b4b39ec",
+  "mode": "salvo",
+  "trim": 6105,
+  "edits": [
+    {
+      "block_push": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        34,
+        24
+      ],
+      "saved_ticks": 6000,
+      "removed": 69
+    },
+    {
+      "window": [
+        212,
+        1060
+      ],
+      "saved_ticks": 19800,
+      "removed": 57
+    },
+    {
+      "window": [
+        1065,
+        2016
+      ],
+      "saved_ticks": 23040,
+      "removed": 45
+    }
+  ],
+  "pulses": 2242,
+  "seconds": 64.041
+}

@@ -1,0 +1,6 @@
+{
+  "review": "All 3,674 distinct changes failed at the isolated block test. Of the 27 that preserved all four target cells, 13 left 11 extra cells and 14 left 15. Even the closest left the original seven-cell still life and an extra block. The tested gap changes made the best residue worse.",
+  "would_change": "A shorter push that reaches the exact intermediate block without that still life would justify revisiting this opening. Other changes to the first half of push34 remain untested.",
+  "next": "Change the scheduler's output constraints. Recover the flying construction gliders from a real seed and test other lanes and phases for the same intermediate Life states.",
+  "experiment": null
+}

@@ -107,10 +107,12 @@ class Path:
         return PERIOD * self.delta + weight * len(self.pulses), len(self.pulses)
 
 
-def optimize(times, book, window, weight):
+def optimize(times, book, window, weight, arrivals=None):
     """Dynamic programming over the next available tick in the gun's frame.
 
-    An alternative must send the same output on the same lane and parity.
+    By default preserve each output's lane and parity. An optional map from
+    original pulse time to (category, lane shift) pairs allows a caller to
+    supply locally equivalent arrivals. Each lane shifts the target by 4 ticks.
     The local model cannot certify that all subsequent collisions are safe.
     The complete Life simulation is authoritative.
     """
@@ -123,11 +125,13 @@ def optimize(times, book, window, weight):
             frontier = {ready + 2 * PERIOD: Path(path.delta - 2, path.pulses)
                         for ready, path in frontier.items()}
             continue
+        outputs = (arrivals or {}).get(stamp, [(original.kind, 0)])
+        recipes = [(r, shift) for kind, shift in outputs for r in book[kind]]
         options = {}
         for ready, path in frontier.items():
-            for new in book[original.kind]:
+            for new, shift in recipes:
                 target = (stamp + new.phase - original.phase
-                          + 4 * (original.offset - new.offset))
+                          + 4 * (original.offset - new.offset - shift))
                 # The next phase-7 pulse can consume two gun gliders.
                 # Each extra such pulse takes 96 ticks and buys 240 ticks.
                 swim = ready + (7 - ready) % 8
@@ -169,7 +173,7 @@ class Plan:
         return 2 * self.lap + DELAY
 
 
-def compile_loop(times, weight, windows=WINDOWS):
+def compile_loop(times, weight, windows=WINDOWS, *, arrivals=None):
     old = PUSHES[44] * 7
     require(list(accumulate(old, initial=0)) == times[:len(old)+1], "Unknown block move")
     pushes = best_push(7 * 44)
@@ -182,7 +186,7 @@ def compile_loop(times, weight, windows=WINDOWS):
     book = library()
     for begin, end in windows:
         require(begin >= cursor, "Overlapping compiler windows")
-        path = optimize(times, book, (begin, end), weight)
+        path = optimize(times, book, (begin, end), weight, arrivals)
         pulses.extend(t - saved for t in times[cursor:begin] + path.pulses)
         saved -= path.delta * PERIOD
         edits.append(dict(window=(begin, end), saved_ticks=-path.delta * PERIOD,

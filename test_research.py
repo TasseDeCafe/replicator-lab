@@ -155,6 +155,17 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(len(evidence["residue"]), 7)
         self.assertEqual(evidence["missing"], 0)
 
+    def test_early_gap_sweep(self):
+        sql = json.loads((DEMO.parent / "early" / "01.json").read_text())["experiment"]["sql"]
+        variations = list(rows(sql, 1, 4000))
+        self.assertEqual(len(variations), 3674)
+        self.assertEqual(len({tuple(s["pulses"]) for _, s in variations}), len(variations))
+        label, spec = variations[3077]
+        self.assertEqual(label, "pivot 55 gaps 2,-1")
+        self.lab.plan(spec)
+        with self.assertRaisesRegex(Mismatch, "0 missing, 11 extra"):
+            component(self.engine, spec["pulses"])
+
     def test_retry_and_independent_promotion(self):
         with tempfile.TemporaryDirectory() as work:
             directory = Path(work)

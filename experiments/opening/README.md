@@ -1,6 +1,6 @@
 # Can one opening glider be removed?
 
-**Result — no clean replacement in 1,953 distinct changes.** Trial 896 reached the right block but left a seven-cell still life. Retiming the last two surviving gliders of the affected push did not clear it. The shortest verified design remains 39,952 cells wide. This is a negative result for two finite searches.
+**Result — no clean replacement in 1,953 distinct changes.** Trial 896 reached the right block but left a seven-cell still life. Retiming the last two surviving gliders of the affected push did not clear it. The shortest verified design at the end of this campaign was 39,952 cells wide. A [later search](../salvo/README.md) changed the construction gliders. This is a negative result for two finite searches.
 
 ## Reproduce the investigation
 
