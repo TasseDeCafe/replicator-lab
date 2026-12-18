@@ -33,6 +33,23 @@ The three optimized variants passed full cell-by-cell checks across three succes
 
 To explore a pattern manually, open its `.mc` file in Golly and zoom into the upper right near (−6400, 6781). **Return** runs or pauses, **+** and **−** change speed and **F** fits the entire pattern. The bundled `Scripts/Lua/goto.lua` script can jump to an exact generation.
 
+## Run a research campaign
+
+The [research runner](research/README.md) lets an agent write a new opening-pulse generator, inspect failed collisions and choose a follow-up. It keeps a resumable SQLite journal. A separate verifier must match the complete state through three copies before a pattern can enter the campaign leaderboard.
+
+To reproduce the [first two experiments](experiments/opening/README.md) offline, use Python 3.10+ and Golly 5.1 with `bgolly` on your PATH. Run from this directory on macOS or Linux.
+
+```sh
+python3 -m research run build/demo --replies experiments/opening \
+  --goal "Minimize May 8 width via cheaper equivalent opening arrivals, retaining population trade-offs" \
+  --seconds 300 --calls 3 --variants 2000 --checks 1
+python3 -m research report build/demo
+```
+
+The two searches rejected 1,953 distinct changes in isolation. One deletion moved the block to exactly the right place but left seven extra cells. The follow-up retimed the last two surviving arrivals of that push. None of the tested repairs worked. The unchanged shortest seed passed as a positive control.
+
+For new hypotheses, use [the live model command](research/README.md#start-a-new-investigation). The recorded replies above reproduce an existing investigation. Campaign files stay inside the selected directory and leave the baseline reports untouched.
+
 ## Reproduce the search
 
 Use Python 3.10 or later and Golly’s `bgolly` executable on your `PATH`. No Python packages or network connection are needed after setup. Run the following from the repository root.

@@ -1,0 +1,36 @@
+{
+  "review": "All 1,051 unique schedules failed isolation. Trial 896 (drop 57 shift 1) retained the four target cells plus seven extra. After the shortened push34 alone I found the correct intermediate block at (182,-185) and the same seven cells at x=148..151, y=-173..-170. They survive push24. The exact transition is not redundant as tested. This is stronger evidence for a targeted repair than for a blind push50 sweep.",
+  "would_change": "A different pair of last arrivals that eliminates all seven extra cells, keeps the translated block and passes the neighboring construction would justify a fresh whole-machine replay.",
+  "next": "Spend up to 41 of the 87 slack ticks on the tail of the shortened push34. Replay the known shortest seed as an independent positive control after testing the variants.",
+  "experiment": {
+    "ideas": [
+      {
+        "idea": "Delay the last two surviving arrivals of push34 by u and v, with 0 <= u <= v <= 41. Delay push24 by v.",
+        "savings": "15 cells and five live cells",
+        "uncertainty": "High. Debris may already be out of range.",
+        "cost": "903 rows, including one cached failure"
+      },
+      {
+        "idea": "Alter the earlier collision at pulse 56 that precedes the debris.",
+        "savings": "15 cells and five live cells",
+        "uncertainty": "Higher. Earlier changes may lose the block.",
+        "cost": "Another two-dimensional scan"
+      },
+      {
+        "idea": "Compress push50 without deletions.",
+        "savings": "15 cells if repeated five times",
+        "uncertainty": "High. No near miss yet.",
+        "cost": "Several hundred more runs"
+      }
+    ],
+    "hypothesis": "An extra delay in the last two arrivals can clear the seven-cell residue left by dropping pulse 57.",
+    "assumption": "Use slack between the optimized opening and the next required arrival to retime the final two collisions jointly. Keep the 120-tick reduction.",
+    "prediction": "One of the 902 new timings will produce only the correct block at tick 17,000.",
+    "test": "Recreate trial 896, sweep a triangle of paired delays and run the complete filter sequence. Append the unchanged width-optimal opening as a control, excluded from the prediction.",
+    "sources": [
+      "experiment 1, trial 896, shortened prefix of 59 pulses at tick 17000",
+      "compiler.py PUSHES[34]"
+    ],
+    "sql": "WITH choices AS (\n SELECT a.n AS u,b.n AS v FROM numbers a CROSS JOIN numbers b\n WHERE a.n BETWEEN 0 AND 41 AND b.n BETWEEN a.n AND 41\n), ordered AS (\n SELECT u,v,i,CASE WHEN i<57 THEN t WHEN i=58 THEN t-119+u ELSE t-120+v END AS pulse\n FROM choices CROSS JOIN opening WHERE i<>57 ORDER BY u,v,i\n), sweep AS (\n SELECT u,v,group_concat(pulse) AS csv FROM ordered GROUP BY u,v\n), batch AS (\n SELECT u,v,'repair '||u||','||v AS label,120 AS gain,csv FROM sweep\n UNION ALL SELECT 42,42,'reference control',0,group_concat(t) FROM (SELECT t FROM opening ORDER BY i)\n)\nSELECT label,0,gain,csv FROM batch ORDER BY u,v"
+  }
+}

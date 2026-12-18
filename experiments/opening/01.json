@@ -1,0 +1,36 @@
+{
+  "review": "The shortest reference is 39,952 wide at weight zero. Best_push takes 8,662 ticks. The next fixed pulse is at 8,749, leaving 87 ticks of slack. To save one gun period the new move must fit in 8,629 ticks. Keeping all 548 outputs still precludes 30,000 with this geometry.",
+  "would_change": "A shorter opening would shift the conditional floor but would not remove the need to reduce the output count or cost.",
+  "next": "Remove one glider and allow the next arrival to compensate.",
+  "experiment": {
+    "ideas": [
+      {
+        "idea": "Merge two gaps by deleting one pulse and retime the next arrival.",
+        "savings": "15 cells and five live cells",
+        "uncertainty": "High. A missing collision may destroy the block.",
+        "cost": "About 1,100 isolated runs"
+      },
+      {
+        "idea": "Compress a repeated push50 by seven ticks without deleting gliders.",
+        "savings": "15 cells if repeated five times",
+        "uncertainty": "Medium to high. Each internal gap could affect ash.",
+        "cost": "Several hundred isolated runs"
+      },
+      {
+        "idea": "Replace a black odd output by a different lane with equivalent ash.",
+        "savings": "Up to 15 cells per replacement before conflicts",
+        "uncertainty": "High. Intermediate phase and lane must be recovered.",
+        "cost": "New construction-arm simulator required"
+      }
+    ],
+    "hypothesis": "An interior opening glider may be redundant if its successor reaches the same construction at a different phase.",
+    "assumption": "Change the sequence and count of arrivals within the opening. The suffix is still the width-optimal schedule.",
+    "prediction": "At least one deletion can save 120 ticks with a successor adjustment of at most 16 ticks either way.",
+    "test": "For every noninitial, nonfinal pulse, delete it, move the entire suffix 120 ticks earlier and perturb only the successor. Require both affected gaps to be at least 90. Compare the entire isolated state at 17,000, then the neighboring construction and three copies.",
+    "sources": [
+      "compiler.py PUSHES and best_push",
+      "https://github.com/RussellSprouts/shorter-snarkmaker-search/blob/4dfe7b4ee4c30a11827ee6f04e26de4044e6e8d2/p120_backwards/how_to_use_oncoming.md"
+    ],
+    "sql": "WITH choices AS (\n SELECT a.i AS cut, n AS d FROM opening a\n JOIN opening b ON b.i=a.i-1 JOIN opening c ON c.i=a.i+1\n CROSS JOIN numbers CROSS JOIN settings\n LEFT JOIN opening e ON e.i=a.i+2\n WHERE n BETWEEN -16 AND 16\n AND c.t-120+n-b.t>=90 AND coalesce(e.t,arrival)-c.t-n>=90\n), ordered AS (\n SELECT cut,d,i,CASE WHEN i<cut THEN t WHEN i=cut+1 THEN t-120+d ELSE t-120 END AS pulse\n FROM choices CROSS JOIN opening WHERE i<>cut ORDER BY cut,d,i\n)\nSELECT 'drop '||cut||' shift '||d,0,120,group_concat(pulse)\nFROM ordered GROUP BY cut,d ORDER BY cut,d"
+  }
+}

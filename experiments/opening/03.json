@@ -1,0 +1,6 @@
+{
+  "review": "The repair sweep also failed. All 903 pairs failed isolation, including the cached (0,0) pair. Twenty-one of the 902 new pairs retained all four target cells. Including the cached pair makes 22. With u=0 every even v from 0 to 40 left the same seven extra cells. The other intact target at (33,36) had 164 extras. The unchanged positive control alone passed the independent lap and three-copy check at 39,952 by 39,882, 12,211 cells and 638,025 ticks. Neither search rules out a different opening. These finite checks establish no record or perpetual behavior.",
+  "would_change": "A shorter prefix leaving exactly the intermediate block at (182,-185), followed by an exact neighboring state and three independent whole-state matches, would overturn the negative result for that larger search.",
+  "next": "Move the search earlier. Compare prefixes around indices 54 through 56, where the seven-cell still life can already form. Allow a paired timing change there before trying more terminal delays. For 30,000, change the output model as well. Even three intervals per output would currently require 33,487 cells of width.",
+  "experiment": null
+}
