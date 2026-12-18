@@ -92,6 +92,7 @@ class LabTests(unittest.TestCase):
         for script, source in [
             ('May8.lua', 'data/may8.mc'),
             ('FullCycle.lua', 'results/w39952-p12211-1e5de2d3.mc'),
+            ('FullCycle-36742.lua', 'results/w36742-p11466-633ffe05.mc'),
         ]:
             with self.subTest(script=script), tempfile.TemporaryDirectory() as root:
                 text = (DATA.parent / 'replay' / script).read_text()

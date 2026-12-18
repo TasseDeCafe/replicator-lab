@@ -6,15 +6,13 @@ Can we shorten the diagonal that stores a replicator’s instructions in Conway�
 
 ## Watch a complete cycle
 
-Open the [shortest pattern](results/w36742-p11466-633ffe05.mc) directly in Golly to explore the latest result. The guided tour below shows the earlier 39,952-cell timing experiment.
+**In a browser**, download [the interactive replay](replay/FullCycle-36742.html) and open it locally. Select **Replay** to watch the 36,742-cell loop build a copy. Drag the timeline to scrub, switch between the two ends and the tape, or choose **Cell by cell** to follow individual generations. The file includes all 1,148 frames and works offline.
 
-1. Download or clone this repository and open [Golly](https://golly.sourceforge.io/). The replays were tested with Golly 5.1 on macOS.
-2. In Golly, choose **File → Run Script** and select [FullCycle.lua](replay/FullCycle.lua). It embeds the starting pattern and uses Golly's Lua interpreter. Python is only needed for the optimizer.
-3. Watch the two ends of the machine take shape. At generation 318,648 the new loop is ready. The second lap copies the gliders that carry the instructions.
+**In [Golly](https://golly.sourceforge.io/)**, choose **File → Run Script** and select [FullCycle-36742.lua](replay/FullCycle-36742.lua). The script embeds the starting pattern. At generation 292,968 the new loop is ready. The second lap copies the gliders that carry the instructions. At generation 586,665 the tour stops with the parent above the child.
 
-Press **Space** to pause or resume, **R** to restart during the tour, or **Esc** to explore the current generation. The tour stops with the parent above the child. To compare with the original, run [May8.lua](replay/May8.lua).
+Press **Space** to pause or resume, **R** to restart during the tour, or **Esc** to explore the current generation. For comparison, run the [earlier 39,952-cell tour](replay/FullCycle.lua) or the [May 8 original](replay/May8.lua).
 
-On a Mac with Apple's command-line tools installed, you can also build a double-click launcher for the optimized tour. The build signs the app locally and leaves your Golly installation untouched.
+On a Mac with Apple's command-line tools installed, you can also build a double-click launcher for the 39,952-cell tour. The build signs the app locally and leaves your Golly installation untouched.
 
 ```sh
 ./replay/macos/build.sh
