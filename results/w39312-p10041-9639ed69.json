@@ -1,0 +1,179 @@
+{
+  "width": 39312,
+  "height": 39242,
+  "population": 10041,
+  "generations": 627785,
+  "seed_sha256": "9639ed69ef93c8753490acf0efa1d6e9ff4b3a991c742724eb4c25279e43fb6c",
+  "engine": "This is bgolly 5.1 Copyright 2005-2026 The Golly Gang.",
+  "lap_sha256": "7ff68582765866fac7c5d154d0011640aff0a10947e03d0f9391ba7478493d75",
+  "checkpoints": [
+    {
+      "copy": 1,
+      "generation": 627785,
+      "population": 20082,
+      "state_sha256": "38e3c72fd7a85a1c70f37b3b795b8c3fd7bd4c43a8b3125a0f087f52bc408b80"
+    },
+    {
+      "copy": 2,
+      "generation": 1255570,
+      "population": 30135,
+      "state_sha256": "e1d31fbd28c3e8f963e7c90b9fd53cb6e2ec35eeaf43af4d0f788da7e7466c04"
+    },
+    {
+      "copy": 3,
+      "generation": 1883355,
+      "population": 40293,
+      "state_sha256": "deb40363df2606727538a18aaf23d10b25995c7dd8e4fc8179720e4e823991c4"
+    }
+  ],
+  "status": "passed",
+  "weights": [
+    250
+  ],
+  "revision": "2c38f7b33e5d218a9e668b0731b65ac9adcb24fc4ad8dceaa7f612116ad8fc72",
+  "states": "all",
+  "phases": [
+    {
+      "window": 0,
+      "begin": 0,
+      "end": 22,
+      "states": 29,
+      "most_states": 2,
+      "arrivals": 80,
+      "final_population": 4,
+      "state_sha256": "cd768b7f110e9ba6aa12e1a0ed2931767c05c89bb91ed720a07c98602f941126",
+      "edges_sha256": "d1024cfa4ff14b25405b6bcbf7a3baf0c0d282434e4348c20b73636a983bffcb"
+    },
+    {
+      "window": 0,
+      "begin": 22,
+      "end": 256,
+      "states": 757,
+      "most_states": 16,
+      "arrivals": 1402,
+      "final_population": 106,
+      "state_sha256": "d2e870fc2641d4ce9afe507436995d8b513719f3763d728053a20ef56b103d88",
+      "edges_sha256": "ed325393c48f56ccb2fcdc20717c1a67d4f666c79af9efcd84f4d2d57c328c92"
+    },
+    {
+      "window": 1,
+      "begin": 0,
+      "end": 292,
+      "states": 527,
+      "most_states": 8,
+      "arrivals": 1090,
+      "final_population": 178,
+      "state_sha256": "6dfecd107bbc1c9445eb4160512c9ff154d264ac24bf9511f88ae00dfd7efa6e",
+      "edges_sha256": "5fb3487b9be2e30e17f8ca4934ce31dcb8176da3a73e27d57c3d1221ead63621"
+    }
+  ],
+  "floor_width": 33477,
+  "reader_exclusions": [],
+  "catalog": {
+    "sha256": "465eac641b979acca786696d3ba32f23ea06f0f5f5a2428ccfd6545418b44c29",
+    "radius": 12,
+    "confirmed": 368
+  },
+  "name": "w39312-p10041-9639ed69",
+  "mode": "phases",
+  "trim": 3820,
+  "edits": [
+    {
+      "block_push": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        34,
+        24
+      ],
+      "saved_ticks": 6080,
+      "removed": 69
+    },
+    {
+      "window": [
+        212,
+        1060
+      ],
+      "saved_ticks": 11400,
+      "removed": 192,
+      "pairs": [
+        [
+          30512,
+          31104
+        ],
+        [
+          50632,
+          51104
+        ],
+        [
+          80480,
+          80888
+        ],
+        [
+          87584,
+          88072
+        ],
+        [
+          133752,
+          134272
+        ]
+      ],
+      "shifted": 107
+    },
+    {
+      "window": [
+        1065,
+        2016
+      ],
+      "saved_ticks": 13080,
+      "removed": 206,
+      "pairs": [
+        [
+          168128,
+          168528
+        ],
+        [
+          184312,
+          184704
+        ],
+        [
+          200408,
+          200912
+        ],
+        [
+          210456,
+          211008
+        ],
+        [
+          254640,
+          255104
+        ],
+        [
+          256864,
+          257376
+        ],
+        [
+          264944,
+          265880
+        ],
+        [
+          267992,
+          268464
+        ],
+        [
+          272384,
+          272912
+        ],
+        [
+          286136,
+          286888
+        ]
+      ],
+      "shifted": 111
+    }
+  ],
+  "pulses": 1946,
+  "seconds": 62.199
+}

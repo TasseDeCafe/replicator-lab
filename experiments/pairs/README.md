@@ -70,3 +70,5 @@ For full-speed context checks, compare prefixes at the end of a pair and omit th
 The optimistic width ignoring timing conflicts is **34,522** with the ±12 catalog. This lower bound applies only to these operations and this geometry. Reducing the output count by two helps, but 546 outputs still cost at least 33,397 cells of width even at three intervals each. At a 30,000-cell target the current geometry can accommodate at most 470 such outputs.
 
 The next useful question is whether three arrivals can replace four or more operations. Prioritize recurring local reactions and check whether the same replacement works at multiple positions. Count the cost of cleanup and verify the assembled machine before accepting any improvement.
+
+A [later search](../phases/README.md) kept this catalog and reached 35,772 cells by letting the constructions' oscillators run one tick off the tape.
