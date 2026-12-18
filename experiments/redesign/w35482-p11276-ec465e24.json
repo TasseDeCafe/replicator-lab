@@ -1,0 +1,103 @@
+{
+  "width": 35482,
+  "height": 35412,
+  "population": 11276,
+  "generations": 566505,
+  "seed_sha256": "ec465e248271ebc46ea6fa728481f2072159b043bede90ee98b46f5efd2f32ea",
+  "engine": "This is bgolly 5.1 Copyright 2005-2026 The Golly Gang.",
+  "lap_sha256": "a08f7622df151f1a4052c88b9c6e0f5aa760ab46dc51310a0a8218c660e7e7e7",
+  "checkpoints": [
+    {
+      "copy": 1,
+      "generation": 566505,
+      "population": 22552,
+      "state_sha256": "bbce62ed330dc87e5d6fa010056f773308ea5ff55585972856dca186b6ffbbac"
+    },
+    {
+      "copy": 2,
+      "generation": 1133010,
+      "population": 33840,
+      "state_sha256": "1626468f2c91cd86921a4c52bf66f27db0d379866e6cd2a52ee669352435832d"
+    },
+    {
+      "copy": 3,
+      "generation": 1699515,
+      "population": 45232,
+      "state_sha256": "38a1bf7da122375e29a60d7b34e10cb707af915fd94624fa5053f6ee3e1e2687"
+    }
+  ],
+  "status": "passed",
+  "redesign": "winner",
+  "name": "w35482-p11276-ec465e24",
+  "mode": "phases",
+  "trim": 7650,
+  "edits": [
+    {
+      "block_push": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        34,
+        24
+      ],
+      "saved_ticks": 6080,
+      "removed": 69
+    },
+    {
+      "window": [
+        212,
+        1060
+      ],
+      "saved_ticks": 25560,
+      "outputs": 256,
+      "intervals": 830,
+      "removed": 76
+    },
+    {
+      "window": [
+        1065,
+        2016
+      ],
+      "saved_ticks": 29520,
+      "outputs": 290,
+      "intervals": 948,
+      "removed": 75
+    },
+    {
+      "tail": [
+        {
+          "index": 2411,
+          "before": [
+            90
+          ],
+          "after": [
+            91
+          ]
+        },
+        {
+          "index": 2409,
+          "before": [
+            136
+          ],
+          "after": [
+            103
+          ]
+        },
+        {
+          "index": 2184,
+          "before": [
+            218
+          ],
+          "after": [
+            210
+          ]
+        }
+      ],
+      "saved_ticks": 40
+    }
+  ],
+  "pulses": 2193,
+  "seconds": 78.5
+}

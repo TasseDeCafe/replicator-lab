@@ -1,0 +1,157 @@
+{
+  "width": 35767,
+  "height": 35697,
+  "population": 11216,
+  "generations": 571065,
+  "seed_sha256": "64019575cadf9bd0697b1479ccfddaeda27c99516876d94e0680fa9de1e20f26",
+  "engine": "This is bgolly 5.1 Copyright 2005-2026 The Golly Gang.",
+  "lap_sha256": "9890b7d4737b3fb809cf8b187f393d37df5ba7791f9c20bd06d273ed48cba341",
+  "checkpoints": [
+    {
+      "copy": 1,
+      "generation": 571065,
+      "population": 22432,
+      "state_sha256": "d1cfa0ce5761b341b993147b3761071b69feb7a8ff8bf4ac7328b8c178465fe7"
+    },
+    {
+      "copy": 2,
+      "generation": 1142130,
+      "population": 33660,
+      "state_sha256": "7359de6486c56bd76ccce117699593fa9c8d2ecc1f0b5e5d9ca4f13be0f0996d"
+    },
+    {
+      "copy": 3,
+      "generation": 1713195,
+      "population": 44993,
+      "state_sha256": "75633afa21bf54af987e376ee3e083ca5628abc8929474a1ce6a81abf9e3e974"
+    }
+  ],
+  "status": "passed",
+  "redesign": "tail40",
+  "name": "w35767-p11216-64019575",
+  "mode": "phases",
+  "trim": 7365,
+  "edits": [
+    {
+      "block_push": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        34,
+        24
+      ],
+      "saved_ticks": 6080,
+      "removed": 69
+    },
+    {
+      "window": [
+        212,
+        1060
+      ],
+      "saved_ticks": 24240,
+      "removed": 86,
+      "pairs": [
+        [
+          30512,
+          31104
+        ],
+        [
+          80480,
+          80888
+        ],
+        [
+          133752,
+          134272
+        ]
+      ],
+      "shifted": 116
+    },
+    {
+      "window": [
+        1065,
+        2016
+      ],
+      "saved_ticks": 28560,
+      "removed": 77,
+      "pairs": [
+        [
+          168128,
+          168528
+        ],
+        [
+          184312,
+          184704
+        ],
+        [
+          196992,
+          197464
+        ],
+        [
+          205488,
+          205936
+        ],
+        [
+          210456,
+          211008
+        ],
+        [
+          254640,
+          255104
+        ],
+        [
+          256568,
+          256864
+        ],
+        [
+          264944,
+          265880
+        ],
+        [
+          280576,
+          281272
+        ],
+        [
+          286136,
+          286888
+        ]
+      ],
+      "shifted": 114
+    },
+    {
+      "tail": [
+        {
+          "index": 2411,
+          "before": [
+            90
+          ],
+          "after": [
+            91
+          ]
+        },
+        {
+          "index": 2409,
+          "before": [
+            136
+          ],
+          "after": [
+            103
+          ]
+        },
+        {
+          "index": 2184,
+          "before": [
+            218
+          ],
+          "after": [
+            210
+          ]
+        }
+      ],
+      "saved_ticks": 40
+    }
+  ],
+  "pulses": 2181,
+  "seconds": 66.128
+}

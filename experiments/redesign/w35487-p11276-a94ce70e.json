@@ -1,0 +1,71 @@
+{
+  "width": 35487,
+  "height": 35417,
+  "population": 11276,
+  "generations": 566585,
+  "seed_sha256": "a94ce70ed9c55997be09f72ffd6af59399380aca95036adb1c265640d97cf326",
+  "engine": "This is bgolly 5.1 Copyright 2005-2026 The Golly Gang.",
+  "lap_sha256": "aec5f7265ac8074292e15dbee58cef34c1058388e43cc8f2bcc5ad9744de27b9",
+  "checkpoints": [
+    {
+      "copy": 1,
+      "generation": 566585,
+      "population": 22552,
+      "state_sha256": "124809c846459f010be1bb78f1e1dd10f15074ba1dd6b05a210f02cf18ae0b18"
+    },
+    {
+      "copy": 2,
+      "generation": 1133170,
+      "population": 33840,
+      "state_sha256": "df7873109f97295194f7443723d61b50329e6c514db6e352aa6cf739f7fb0414"
+    },
+    {
+      "copy": 3,
+      "generation": 1699755,
+      "population": 45233,
+      "state_sha256": "86458e63983baeb41754ca661fa30eb6b12518cb8501fb37528c4027035c8594"
+    }
+  ],
+  "status": "passed",
+  "redesign": "endsnew",
+  "name": "w35487-p11276-a94ce70e",
+  "mode": "phases",
+  "trim": 7645,
+  "edits": [
+    {
+      "block_push": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        34,
+        24
+      ],
+      "saved_ticks": 6080,
+      "removed": 69
+    },
+    {
+      "window": [
+        212,
+        1060
+      ],
+      "saved_ticks": 25560,
+      "outputs": 256,
+      "intervals": 830,
+      "removed": 76
+    },
+    {
+      "window": [
+        1065,
+        2016
+      ],
+      "saved_ticks": 29520,
+      "outputs": 290,
+      "intervals": 948,
+      "removed": 75
+    }
+  ],
+  "pulses": 2193,
+  "seconds": 78.458
+}
