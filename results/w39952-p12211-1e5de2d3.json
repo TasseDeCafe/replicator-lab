@@ -1,0 +1,70 @@
+{
+  "name": "w39952-p12211-1e5de2d3",
+  "weights": [
+    0
+  ],
+  "mode": "both",
+  "width": 39952,
+  "height": 39882,
+  "population": 12211,
+  "generations": 638025,
+  "pulses": 2380,
+  "edits": [
+    {
+      "block_push": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        34,
+        24
+      ],
+      "saved_ticks": 6000,
+      "removed": 69
+    },
+    {
+      "window": [
+        212,
+        1060
+      ],
+      "saved_ticks": 9240,
+      "removed": -10
+    },
+    {
+      "window": [
+        1065,
+        2016
+      ],
+      "saved_ticks": 10200,
+      "removed": -26
+    }
+  ],
+  "trim": 3180,
+  "seed_sha256": "1e5de2d3ae9b05ea6d70c0a2f3afdb32ceb4a28104cb5a965e87ec252a878f8f",
+  "revision": "693a97b525029e6fe79103c2e84f77607b95d074570e52dfc3ae6490ffc38ed5",
+  "engine": "This is bgolly 5.1 Copyright 2005-2026 The Golly Gang.",
+  "lap_sha256": "625ec4e1b492389252f414a597e2fd498663b0def0391704e02ee7ac454b3101",
+  "checkpoints": [
+    {
+      "copy": 1,
+      "generation": 638025,
+      "population": 24425,
+      "state_sha256": "a21594d8caead5bcf9e6653b2dd9681ade274a8967c2602e100532937898c32b"
+    },
+    {
+      "copy": 2,
+      "generation": 1276050,
+      "population": 36648,
+      "state_sha256": "052e97e0f25ead6d7f0d47410533d0a6eec5fab6595685417ca27f381ef6a497"
+    },
+    {
+      "copy": 3,
+      "generation": 1914075,
+      "population": 48976,
+      "state_sha256": "5459467678c674b96e54a8c1b5863b80a595c240908f12e1267f5ba659caa20b"
+    }
+  ],
+  "status": "passed",
+  "seconds": 91.511
+}

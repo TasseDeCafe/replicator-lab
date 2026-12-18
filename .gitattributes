@@ -1,0 +1,6 @@
+*.mc -text
+data/sc90b5p120-gliders.txt -text
+
+data/may8.mc whitespace=cr-at-eol
+*.lua text eol=lf
+*.sh text eol=lf
