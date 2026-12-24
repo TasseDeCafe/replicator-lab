@@ -136,3 +136,7 @@ The reader needs 90 ticks between gliders, so recipes for closer spacing do not 
 - [russellsprouts' block pushes](https://conwaylife.com/forums/viewtopic.php?p=236178#p236178) include the older push44 by simeks.
 - The [collision table](https://github.com/RussellSprouts/shorter-snarkmaker-search/blob/4dfe7b4ee4c30a11827ee6f04e26de4044e6e8d2/recipes/sc90b5p120-gliders.txt) and [compiler timing model](https://github.com/RussellSprouts/shorter-snarkmaker-search/blob/4dfe7b4ee4c30a11827ee6f04e26de4044e6e8d2/compile_p120_fast.py) come from Ryan Russell's shorter-snarkmaker-search project. The [license](data/RussellSprouts-LICENSE.txt) is included. The table's SHA-256 is 9c506048e2e0096f03e2fafb306115e96284b90e7a4c7d406978a002dfb25cc2.
 - [Golly](https://golly.sourceforge.io/) runs the actual B3/S23 simulation through [HashLife](https://golly.sourceforge.io/Help/Algorithms/HashLife.html).
+
+## License
+
+This project's own work is available under the [MIT License](LICENSE). lumi's original pattern and Ryan Russell's collision table and timing model remain the work of their authors, as listed under [Provenance](#provenance). Ryan Russell's files keep [their own MIT license](data/RussellSprouts-LICENSE.txt).
