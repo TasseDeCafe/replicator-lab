@@ -2,11 +2,11 @@
 
 Can we shorten the diagonal that stores a replicator’s instructions in Conway’s Game of Life? This project searches for interchangeable glider collisions and rewrites their timing in [lumi’s May 8 linear propagator](https://conwaylife.com/forums/viewtopic.php?p=228460#p228460), rebuilds the loop and tests each candidate under the ordinary Life rule (B3/S23).
 
-**The shortest verified loop is [35,772 cells wide](results/w35772-p11237-3271aec1.mc)**, down from 43,132. It starts with 11,237 live cells and produces a copy 168 rows lower after 571,145 generations. The [phase search](experiments/phases/README.md) lets each construction's oscillators run one tick off the original tape, which swaps costly glider arrivals for cheap ones. A longer design starts with just [10,041 live cells](results/w39312-p10041-9639ed69.mc).
+**The shortest verified loop is [29,384 cells wide](experiments/doubles/w29384-p9506-9e4e68ff.mc)**, down from 43,132. It also has the fewest starting cells, 9,506, and produces a copy 168 rows lower after 468,745 generations. Its [recipes release several construction gliders at once](experiments/doubles/README.md), and the build order is annealed around them. The earlier [phase search](experiments/phases/README.md) reached 35,772 by letting each construction's oscillators run one tick off the original tape, and [reordering](experiments/redesign/README.md) brought that to 35,482.
 
 ## Watch a complete cycle
 
-The replays show the earlier 36,742-cell loop. The [shortest pattern](results/w35772-p11237-3271aec1.mc) works the same way and opens directly in Golly.
+The replays show the earlier 36,742-cell loop. The [shortest pattern](experiments/doubles/w29384-p9506-9e4e68ff.mc) works the same way and opens directly in Golly.
 
 **In a browser**, download [the interactive replay](replay/FullCycle-36742.html) and open it locally. Select **Replay** to watch the 36,742-cell loop build a copy. Drag the timeline to scrub, switch between the two ends and the tape, or choose **Cell by cell** to follow individual generations. The file includes all 1,148 frames and works offline.
 
@@ -37,16 +37,29 @@ open "build/Watch Full Cycle.app"
 | [Paired arrivals, weight 60](results/w36757-p11455-0736dd24.mc) | 36,757 × 36,687 | 11,455 | 586,905 | [3 copies](results/w36757-p11455-0736dd24.json) |
 | [Paired arrivals, weight 150](results/w39817-p10438-639d7fc4.mc) | 39,817 × 39,747 | 10,438 | 635,865 | [3 copies](results/w39817-p10438-639d7fc4.json) |
 | [Paired arrivals, fewest cells](results/w39847-p10431-ed5a9051.mc) | 39,847 × 39,777 | 10,431 | 636,345 | [3 copies](results/w39847-p10431-ed5a9051.json) |
-| [Shifted phases, shortest](results/w35772-p11237-3271aec1.mc) | **35,772 × 35,702** | 11,237 | **571,145** | [3 copies](results/w35772-p11237-3271aec1.json) |
+| [Shifted phases, shortest](results/w35772-p11237-3271aec1.mc) | 35,772 × 35,702 | 11,237 | 571,145 | [3 copies](results/w35772-p11237-3271aec1.json) |
 | [Shifted phases, weight 60](results/w35817-p11186-31b4aa61.mc) | 35,817 × 35,747 | 11,186 | 571,865 | [3 copies](results/w35817-p11186-31b4aa61.json) |
 | [Shifted phases, weight 150](results/w39177-p10096-8a8dec97.mc) | 39,177 × 39,107 | 10,096 | 625,625 | [3 copies](results/w39177-p10096-8a8dec97.json) |
-| [Shifted phases, fewest cells](results/w39312-p10041-9639ed69.mc) | 39,312 × 39,242 | **10,041** | 627,785 | [3 copies](results/w39312-p10041-9639ed69.json) |
+| [Shifted phases, fewest cells](results/w39312-p10041-9639ed69.mc) | 39,312 × 39,242 | 10,041 | 627,785 | [3 copies](results/w39312-p10041-9639ed69.json) |
+| [Reordered construction](experiments/redesign/w35482-p11276-ec465e24.mc) | 35,482 × 35,412 | 11,276 | 566,505 | [3 copies](experiments/redesign/w35482-p11276-ec465e24.json) |
+| [Several gliders per recipe, original one-lap check](experiments/doubles/w30843-p9674-f43ca5ad.mc) | 30,843 × 30,773 | 9,674 | 492,281 | [3 copies](experiments/doubles/w30843-p9674-f43ca5ad.json) |
+| [Several gliders per recipe, shortest](experiments/doubles/w29384-p9506-9e4e68ff.mc) | **29,384 × 29,302** | **9,506** | **468,745** | [3 copies](experiments/doubles/w29384-p9506-9e4e68ff.json), [one-lap state described](experiments/doubles/README.md#results) |
 
-All fourteen optimized variants passed full cell-by-cell checks across three successive copies. These finite tests establish neither a global minimum nor perpetual replication. No claim of priority is made. Counts refer to the saved phase. The parent is 729 generations ahead of the child, so their live-cell counts can differ.
+All optimized variants passed full cell-by-cell checks across three successive copies. In the shortest one, some construction gliders are still in flight after the first lap, so that intermediate state is described instead of compared with the original landmarks. These finite tests establish neither a global minimum nor perpetual replication. No claim of priority is made. Counts refer to the saved phase. The parent is 729 generations ahead of the child, so their live-cell counts can differ.
 
 To explore a pattern manually, open its `.mc` file in Golly and zoom into the upper right near (−6400, 6781). **Return** runs or pauses, **+** and **−** change speed and **F** fits the entire pattern. The bundled `Scripts/Lua/goto.lua` script can jump to an exact generation.
 
 ## Reproduce the shortest result
+
+With Python 3.10+ and Golly 5.1 with `bgolly` on PATH, recompile the 29,384-cell loop from its saved route and simulate three copies:
+
+```sh
+python3 -m experiments.doubles.rebuild --verify
+```
+
+The [experiment notes](experiments/doubles/README.md#reproduce) explain how to continue the search.
+
+## Reproduce the phase search
 
 The [phase search](experiments/phases/search.py) tests 50 possible arrivals at each of 548 construction steps, from every reachable phase of the oscillators built so far. It schedules them together with the [paired catalog](experiments/pairs/r12.json) and checks the reader at operating speed. Each candidate must pass the independent three-copy verifier. Use Python 3.10+ and Golly 5.1 with `bgolly` on PATH. From the repository root, run
 
@@ -111,9 +124,9 @@ The search groups identical schedules and names the output files by width, popul
 
 ## Where a larger improvement could come from
 
-Every construction step now has an arrival that costs three gun intervals. At three intervals each the loop would be 33,477 cells wide. The shortest verified pattern spends 153 intervals more, because a cheap recipe often has to wait for its lane. A width of 30,000 would allow only 470 outputs even at three intervals each. The pattern still needs 546.
+With one glider per recipe, every construction step needs at least three gun intervals. At that price the loop would be 33,477 cells wide. Recipes that release two to four gliders at once cost less per glider and [broke that limit](experiments/doubles/README.md). The shortest loop now spends 1,450 intervals on 517 gliders.
 
-Try reordering arrivals that act on separate parts of a construction, and replacing four or more operations with three arrivals where a local construction recurs. The instructions after the second window, which include the gun teardown, take about 6,190 cells of width and are unchanged from the original. Check every winner in the complete machine.
+Try reordering arrivals that act on separate parts of a construction, and replacing four or more operations with three arrivals where a local construction recurs. The instructions after the second window, which include the gun teardown, still take about 5,060 cells of width. Check every winner in the complete machine.
 
 The reader needs 90 ticks between gliders, so recipes for closer spacing do not apply. If the above stalls, try an alternate construction arm and include its own construction, copying and cleanup costs. Compare width and starting population separately. An improvement on a component only counts once the whole replicator works.
 

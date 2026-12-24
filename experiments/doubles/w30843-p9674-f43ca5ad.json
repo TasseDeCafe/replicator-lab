@@ -1,0 +1,31 @@
+{
+  "level": "exact",
+  "width": 30843,
+  "height": 30773,
+  "population": 9674,
+  "generations": 492281,
+  "seed_sha256": "f43ca5adced1b270dd1fe154c93cb5a5af0226a4ffb9289d60cc46c83c475aa9",
+  "trim": 12289,
+  "lap_sha256": "c3c8bf40046ad44065f7738b4507494fabcd14774f3daacd5dd80b4bb0d2de22",
+  "checkpoints": [
+    {
+      "copy": 1,
+      "generation": 492281,
+      "population": 19350,
+      "state_sha256": "d79094ba37b69f997d353a953efe32da52391d5d3ceefb8169da55d77f972dfe"
+    },
+    {
+      "copy": 2,
+      "generation": 984562,
+      "population": 29038,
+      "state_sha256": "9a4ce47cc1eba020f088c972e4bff9ebba935a3c4d19b557c9767344eb55bc6c"
+    },
+    {
+      "copy": 3,
+      "generation": 1476843,
+      "population": 38830,
+      "state_sha256": "be550bec28cd1cd1114745911d42e32cf2891de4730dffb9751e22ce2d521661"
+    }
+  ],
+  "status": "verified"
+}

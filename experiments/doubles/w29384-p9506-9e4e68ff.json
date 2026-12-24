@@ -1,0 +1,33 @@
+{
+  "level": "described",
+  "width": 29384,
+  "height": 29302,
+  "population": 9506,
+  "generations": 468745,
+  "seed_sha256": "9e4e68ffde46b33cd2b430ddc666433c4ec2170c218102b19772cf0f156f62b6",
+  "trim": 13760,
+  "gliders_at_one_lap": 20,
+  "other_new_cells_at_one_lap": 388,
+  "lap_sha256": "d771339ebfe29e7e3058571d8704860c31dfb0ba4b684d104d40d244a53ab60b",
+  "checkpoints": [
+    {
+      "copy": 1,
+      "generation": 468745,
+      "population": 19072,
+      "state_sha256": "90f5ccc70ff53500090c400dd1a410a3fb2227633747342337d382ee5328e998"
+    },
+    {
+      "copy": 2,
+      "generation": 937490,
+      "population": 28686,
+      "state_sha256": "0de2f2b37848dd43b27759c95320eee2d04efcd13b90346a626b58fc7292f1c0"
+    },
+    {
+      "copy": 3,
+      "generation": 1406235,
+      "population": 38260,
+      "state_sha256": "dc94cdb363cb4a5461afefd48f0460308738477d2ef2aa0e15c6bc2ada42d008"
+    }
+  ],
+  "status": "verified"
+}

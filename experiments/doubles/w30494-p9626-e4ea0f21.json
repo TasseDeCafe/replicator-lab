@@ -1,0 +1,36 @@
+{
+  "level": "moved",
+  "moved": {
+    "elbow": 12,
+    "closing": 1344,
+    "elapsed": 880
+  },
+  "width": 30494,
+  "height": 30412,
+  "population": 9626,
+  "generations": 486505,
+  "seed_sha256": "e4ea0f218dd327b33b070c0346155e9acba76b0894ff210e3ba2e087c9e990ae",
+  "trim": 12650,
+  "lap_sha256": "8db27a8b3998fdaa0c03fcaa5e48c155731de3daa9beb7f99f39ca51d27beee4",
+  "checkpoints": [
+    {
+      "copy": 1,
+      "generation": 486505,
+      "population": 19352,
+      "state_sha256": "b9329a06f41af5872895e7b6fa534e7ce05ce288dd294a181ee1ca55d53a48fa"
+    },
+    {
+      "copy": 2,
+      "generation": 973010,
+      "population": 29123,
+      "state_sha256": "1b5255924a90160423418510423dfc03d21452754f916c6fbd9523c2f4d29a88"
+    },
+    {
+      "copy": 3,
+      "generation": 1459515,
+      "population": 38844,
+      "state_sha256": "2df91363090e549d104b8bc05ffd5e5e987b356a6b54f3ebd127b687561f7565"
+    }
+  ],
+  "status": "verified"
+}
